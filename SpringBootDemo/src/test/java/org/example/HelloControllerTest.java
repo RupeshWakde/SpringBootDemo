@@ -1,41 +1,36 @@
 package org.example;
 
-import com.jayway.restassured.RestAssured;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.test.IntegrationTest;
-import org.springframework.boot.test.SpringApplicationConfiguration;
-import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
-import org.springframework.test.context.web.WebAppConfiguration;
+import io.restassured.RestAssured;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.web.server.LocalServerPort;
 
-import static com.jayway.restassured.RestAssured.given;
-import static com.jayway.restassured.RestAssured.when;
+import static io.restassured.RestAssured.given;
+import static io.restassured.RestAssured.when;
 import static org.hamcrest.CoreMatchers.is;
 
-@RunWith(SpringJUnit4ClassRunner.class)
-@SpringApplicationConfiguration(classes = App.class)
-@WebAppConfiguration
-@IntegrationTest({"server.port:0",
-        "spring.datasource.url:jdbc:h2:mem:SpringBootDemo;DB_CLOSE_ON_EXIT=FALSE"})
+@SpringBootTest(
+        webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
+        properties = {"spring.datasource.url=jdbc:h2:mem:SpringBootDemo;DB_CLOSE_ON_EXIT=FALSE"})
 public class HelloControllerTest {
-    @Value("${local.server.port}")
+
+    @LocalServerPort
     int port;
 
-    @Before
-    public void setUp() throws Exception {
+    @BeforeEach
+    public void setUp() {
         RestAssured.port = port;
     }
 
     @Test
-    public void testHello() throws Exception {
+    public void testHello() {
         when().get("/").then()
                 .body(is("Hello World!"));
     }
 
     @Test
-    public void testCalc() throws Exception {
+    public void testCalc() {
         given().param("left", 100)
                 .param("right", 200)
                 .get("/calc")
