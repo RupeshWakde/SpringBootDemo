@@ -1,4 +1,4 @@
-# See http://docs.spring.io/spring-boot/docs/current/reference/html/common-application-properties.html
+# See https://docs.spring.io/spring-boot/docs/current/reference/html/application-properties.html
 spring:
-  thymeleaf.cache: false
-  main.show-banner: false
+  thymeleaf:
+    cache: false
